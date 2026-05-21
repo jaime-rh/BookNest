@@ -369,7 +369,7 @@
 }
 
 .rating-slider input[type="range"] {
-  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 4px;
   border-radius: 5px;
@@ -383,7 +383,7 @@
 
 /* Thumb */
 .rating-slider input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
+  appearance: none;
   appearance: none;
   width: 20px;
   height: 20px;

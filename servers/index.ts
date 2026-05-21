@@ -1,9 +1,9 @@
 import dotenv from "dotenv"; 
 dotenv.config(); //cargar variables de entorno
 import express from "express";
-import authRoutes from "./routes/auth";
-import gameRatingsRoutes from "./routes/game-ratings";
-import wishlistRoutes from "./routes/wishlist";
+import authRoutes from "./routes/auth.js";
+import gameRatingsRoutes from "./routes/game-ratings.js";
+import wishlistRoutes from "./routes/wishlist.js";
 import cors from "cors";
 
 const app = express();

@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import "./Juego.css";
+import "./juego.css";
 
 export default function Juego() {
   const { id } = useParams();
