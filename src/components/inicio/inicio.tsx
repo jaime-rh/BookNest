@@ -241,26 +241,26 @@ export default function Inicio() {
     <div className="inicio-container">
       {/* Mitad izquierda: carruseles */}
       <div className="inicio-left">
-        <h2>🏆 Mejores rankeados</h2>
+        <h2>Top Rated</h2>
         <Carousel games={newTopGames} onRate={openRatingPopup} wishlist={wishlist} onWishlist={toggleWishlist} />
 
-        <h2>🆕 Nuevos</h2>
+        <h2>New Releases</h2>
         <Carousel games={newestGames} onRate={openRatingPopup} wishlist={wishlist} onWishlist={toggleWishlist} />
       </div>
 
       {/* Mitad derecha: contenido principal */}
       <div className="inicio-right">
-        <p>aqui irá el contenido de tus seguidos</p>
+        <p>Here will be the content of your followed games</p>
       </div>
 
      {popupOpen && selectedGame && (
       <div
         className="popup-overlay"
-        onClick={() => setPopupOpen(false)} // 🔹 clic fuera cierra
+        onClick={() => setPopupOpen(false)} // clic fuera cierra
       >
         <div
           className="popup"
-          onClick={(e) => e.stopPropagation()} // 🔹 evita cerrar al clicar dentro
+          onClick={(e) => e.stopPropagation()} // evita cerrar al clicar dentro
         >
           <button
             className="popup-close"

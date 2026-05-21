@@ -1,61 +1,360 @@
-.game-page {
-  padding: 40px;
-  background: #121212;
-  color: #f0f0f0;
-  font-family: 'Segoe UI', sans-serif;
+body{
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
 }
 
-.game-header {
+.pagina-juego {
+  width: 90%;
+  margin: 0 auto;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: white;
+  height: 810px;
+}
+
+/* capa oscura base */
+.capa-oscura {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+/* degradado lados y abajo */
+.pagina-juego::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    /* abajo */
+    linear-gradient(to top, rgb(18, 18, 18) 0%, transparent 60%),
+
+    /* izquierda */
+    linear-gradient(to right, rgb(18, 18, 18) 0%, transparent 55%),
+
+    /* derecha */
+    linear-gradient(to left, rgb(18, 18, 18) 0%, transparent 55%);
+}
+
+/* contenedor principal */
+.contenedor-juego {
+  position: relative;
   display: flex;
-  gap: 30px;
-  margin-bottom: 40px;
+  gap: 40px;
+  padding-top: 100px;
+  padding-left: 100px;
+  padding-right: 100px;
+  padding-bottom: 30px;
+  align-items: flex-start;
+  z-index: 2;
 }
 
-.game-cover {
-  width: 300px;
-  border-radius: 12px;
-  object-fit: cover;
+/* lado izquierdo */
+.lado-izquierdo {
+  width: 380px;
 }
 
-.game-info {
+.portada-juego {
+  width: 100%;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* lado derecho */
+.lado-derecho {
   flex: 1;
+  margin-top: -10px;
 }
 
-.game-tagline {
-  font-size: 1rem;
-  color: #aaa;
+.contenedor-titulo{
+  display: flex;
+  flex-direction: row;
+  width: fit-content;
+}
+
+.titulo-juego {
+  font-size: 48px;
+  margin: 0;
+  margin-right: 20px;
+}
+
+.fecha-generos {
+  opacity: 0.8;
+  margin: 0;
+  margin-top: auto;
   margin-bottom: 10px;
 }
 
-.game-rating {
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-}
-
-.game-description {
+.descripcion-juego {
   line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.game-trailer video {
   width: 100%;
-  max-width: 800px;
-  border-radius: 10px;
-  margin-top: 10px;
+  margin: 0;
 }
 
-.game-gallery {
-  margin-top: 40px;
+.ver-mas{
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 1px;
+  padding-bottom: 3px;
+  padding-left: 4px;
+  padding-right: 4px;
+  border: 1px solid white;
+  margin-top: 4px;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  transition: opacity 0.2s ease;
 }
 
-.screenshots {
+.ver-mas:hover {
+  opacity: 0.8;
+}
+
+.contenedor-desarrollador {
   display: flex;
-  gap: 12px;
-  overflow-x: auto;
+  flex-direction: row;
+  margin-top: -9px;
 }
 
-.screenshots img {
-  height: 160px;
-  border-radius: 8px;
-  object-fit: cover;
+.desarrollador{
+  font-size: 17px;
+  opacity: 0.9;
+  margin: 0;
+  margin-right: 13px;
 }
+
+.plataformas{
+  opacity: 0.9;
+}
+
+.div-puntuacion-botones{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.puntuacion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 32px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border-radius: 5px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: transparent;
+}
+
+.boton-usuario:nth-child(2){
+  background-color: transparent;
+  border: 1px solid #155DFC;
+  color: #155DFC;
+  width: 45px;
+  height: 32px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.boton-usuario:last-of-type{
+  background-color: transparent;
+  border: 1px solid #4caf50;
+  color: #4caf50;
+  width: 45px;
+  height: 32px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.boton-usuario.active-wishlist {
+  color: #f44336;
+  border-color: #f44336;
+}
+
+.boton-usuario:hover {
+  transform: scale(1.03);
+}
+
+/* trailer */
+.seccion-trailer {
+  position: relative;
+  z-index: 2;
+  padding-left: 100px;
+  padding-right: 100px;
+  padding-bottom: 20px;
+}
+
+.seccion-trailer video {
+  width: 600px;
+  border-radius: 10px;
+}
+
+
+/* galería */
+.seccion-galeria {
+  padding-left: 100px;
+  padding-right: 100px;
+  padding-bottom: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.contenedor-carrusel-galeria {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.galeria-carrusel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px;
+  width: 100%;
+}
+
+.galeria-carrusel img {
+  height: 200px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.galeria-carrusel img:hover {
+  transform: scale(1.02);
+}
+
+.galeria-carrusel::-webkit-scrollbar {
+  height: 5px;
+}
+
+.galeria-carrusel::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.izquierda {
+  position: absolute;
+  left: 0;
+}
+
+.derecha {
+  position: absolute;
+  right: 0;
+}
+
+/* modal imagen */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-contenido {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.modal-imagen {
+  max-width: 80vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* BOTONES DEL MODAL */
+.modal-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(34, 34, 34, 0.7);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.2s ease;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-btn:hover {
+  background: #155DFC;
+}
+
+.modal-btn.left {
+  left: -70px;
+}
+
+.modal-btn.right {
+  right: -70px;
+}
+
+
+/*modal de desripción*/
+.descripcion-juego {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.modal-descripcion{
+  background: rgb(28, 28, 28);
+  width: 65%;
+  padding: 70px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: row;
+}
+
+.div-portada-juego-modal{
+  display: flex;
+  align-items: center;
+  margin-left: 50px;
+}
+
+.portada-juego-modal{
+  object-fit: cover;
+  width: 200px;
+  border-radius: 7px;
+  margin-bottom: 20px;
+  height: 300px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+

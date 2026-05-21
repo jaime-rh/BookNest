@@ -47,7 +47,7 @@ export default function Navbar() {
 
           <input
             type="text"
-            placeholder="Busca entre 897.538 juegos..."
+            placeholder="Search among 899.267 games..."
             className="search-input"
             value={query}
             onChange={(e) => {
@@ -94,9 +94,9 @@ export default function Navbar() {
       </div>
 
       <ul className="navbar-links">
-        <li><Link to="/">Inicio</Link></li>
-        <li><Link to="/games">Juegos</Link></li>
-        <li><Link to="/profile">Perfil</Link></li>
+        <li><Link to="/inicio">Home</Link></li>
+        <li><Link to="/games">Games</Link></li>
+        <li><Link to="/profile">Profile</Link></li>
       </ul>
     </nav>
   );
