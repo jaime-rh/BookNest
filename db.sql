@@ -45,4 +45,17 @@ CREATE TABLE IF NOT EXISTS wishlist (
     CONSTRAINT unique_user_wishlist UNIQUE (user_id, game_api_id)
 );
 
+CREATE TABLE IF NOT EXISTS favorites (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    game_api_id INT NOT NULL,
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_favorites_user
+        FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT unique_user_favorite UNIQUE (user_id, game_api_id)
+);
+
 

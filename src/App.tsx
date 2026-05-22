@@ -6,6 +6,7 @@ import Inicio from "./components/inicio/inicio";
 import PrivateRoute from "./components/privateRoute";
 import Navbar from "./components/navbar/navbar";
 import Juego from "./components/juego/juego";
+import Perfil from "./components/perfil/perfil";
 
 function Layout() {
   const location = useLocation();
@@ -19,7 +20,7 @@ function Layout() {
         <Route path="/" element={<LoginForm />} />
         <Route path="/register" element={<RegisterForm />} />
         <Route
-          path="/inicio"
+          path="/home"
           element={
             <PrivateRoute>
               <Inicio />
@@ -27,10 +28,18 @@ function Layout() {
           }
         />
         <Route
-          path="/juego/:id"
+          path="/game/:id"
           element={
             <PrivateRoute>
               <Juego />
+            </PrivateRoute>
+          }
+        />
+         <Route
+          path="/profile/:id"
+          element={
+            <PrivateRoute>
+              <Perfil />
             </PrivateRoute>
           }
         />

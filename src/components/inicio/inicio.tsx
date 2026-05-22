@@ -339,7 +339,7 @@ function Carousel({
       {/* Carrusel */}
       <div className="carousel" ref={carouselRef}>
         {games.map((game) => (
-          <Link to={`/juego/${game.id}`} key={game.id} className="game-card">
+          <Link to={`/game/${game.id}`} key={game.id} className="game-card">
             <div className="game-image-container">
               <img
                 src={game.background_image}

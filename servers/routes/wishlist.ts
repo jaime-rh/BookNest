@@ -1,18 +1,11 @@
 import { Router } from "express";
 import * as mysql from "mysql2/promise";
+import { pool } from "../db.js";
 
 const router = Router();
 
-// Pool de conexión a MySQL (Igual que en tus otros archivos)
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_DATABASE,
-});
-
 /**
- * 📌 POST /api/wishlist
+ * POST /api/wishlist
  * Añade un juego a la lista de deseados
  */
 router.post("/", async (req, res) => {
@@ -46,7 +39,7 @@ router.post("/", async (req, res) => {
 });
 
 /**
- * 📌 DELETE /api/wishlist
+ * DELETE /api/wishlist
  * Elimina un juego de la lista de deseados
  */
 router.delete("/", async (req, res) => {
@@ -65,7 +58,7 @@ router.delete("/", async (req, res) => {
 
 
 /**
- * 📌 GET /api/wishlist/:user_id
+ * GET /api/wishlist/:user_id
  * Obtiene todos los IDs de juegos en la wishlist de un usuario
  */
 router.get("/:user_id", async (req, res) => {

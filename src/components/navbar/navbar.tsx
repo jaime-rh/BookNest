@@ -5,6 +5,7 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { faWindows, faPlaystation, faXbox, faApple } from "@fortawesome/free-brands-svg-icons";
 import { useState, useEffect } from "react";
 import { searchGames } from "../../api/rawg";
+import { jwtDecode } from "jwt-decode";
 
 interface SearchGame {
   id: number;
@@ -19,6 +20,7 @@ export default function Navbar() {
   const [results, setResults] = useState<SearchGame[]>([]);
   const [showResults, setShowResults] = useState(false);
 
+  //buscador
   useEffect(() => {
     if (query.length < 2) {
       setResults([]);
@@ -35,9 +37,18 @@ export default function Navbar() {
     fetchData();
   }, [query]);
 
+
+  const token = localStorage.getItem("token");
+  let userId = "";
+
+  if (token) {
+    const decoded: any = jwtDecode(token);
+    userId = decoded.id;
+  }
+
   return (
     <nav className="navbar">
-      <Link to="/inicio">
+      <Link to="/home">
         <img src="/logoDibujoBlanco.png" alt="Logo" className="logo-navbar" />
       </Link>
 
@@ -61,7 +72,7 @@ export default function Navbar() {
           {showResults && results.length > 0 && (
             <ul className="search-results">
              {results.map((game) => (
-                <Link to={`/juego/${game.id}`} className="search-item" key={game.id}>
+                <Link to={`/game/${game.id}`} className="search-item" key={game.id}>
                   <img
                     src={game.cover || "/placeholder.jpg"}
                     alt={game.name}
@@ -94,9 +105,9 @@ export default function Navbar() {
       </div>
 
       <ul className="navbar-links">
-        <li><Link to="/inicio">Home</Link></li>
+        <li><Link to="/home">Home</Link></li>
         <li><Link to="/games">Games</Link></li>
-        <li><Link to="/profile">Profile</Link></li>
+        <li><Link to={`/profile/${userId}`}>Profile</Link></li>
       </ul>
     </nav>
   );
