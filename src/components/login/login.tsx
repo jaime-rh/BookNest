@@ -34,8 +34,7 @@ export default function LoginForm() {
         localStorage.setItem("token", data.token);
         alert("✅ Sesión iniciada correctamente");
 
-        // 👇 redirige al componente Inicio
-        navigate("/inicio"); 
+        navigate("/home"); 
       } else {
         alert("❌ " + data.error);
       }

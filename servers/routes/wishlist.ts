@@ -66,15 +66,36 @@ router.get("/:user_id", async (req, res) => {
 
   try {
     const [rows] = await pool.query(
-      "SELECT game_api_id FROM wishlist WHERE user_id = ?",
+      `
+      SELECT 
+        game_api_id,
+        added_at
+      FROM wishlist
+      WHERE user_id = ?
+      ORDER BY added_at DESC
+      `,
       [user_id]
     );
-    
-    // Convertimos el resultado [ {game_api_id: 12}, {game_api_id: 45} ] 
-    // en un array simple [12, 45] que es lo que espera el frontend
-    const ids = (rows as any[]).map(row => row.game_api_id);
-    
-    res.json(ids);
+
+    const wishlistItems = (rows as any[]).map(r => ({
+      gameId: r.game_api_id,
+      added_at: r.added_at
+    }));
+
+    const [countRows] = await pool.query(
+      `
+      SELECT COUNT(*) AS count
+      FROM wishlist
+      WHERE user_id = ?
+      `,
+      [user_id]
+    );
+
+    res.json({
+      count: (countRows as any[])[0].count,
+      items: wishlistItems
+    });
+
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al obtener la wishlist" });

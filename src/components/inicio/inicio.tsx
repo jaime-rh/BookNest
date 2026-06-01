@@ -20,6 +20,8 @@ interface Game {
 export default function Inicio() {
   const [newTopGames, setNewTopGames] = useState<Game[]>([]);
   const [newestGames, setNewestGames] = useState<Game[]>([]);
+  const [trendingGames, setTrendingGames] = useState<Game[]>([]);
+  const [mostPlayedGames, setMostPlayedGames] = useState<Game[]>([]);
   
   const [popupOpen, setPopupOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
@@ -28,6 +30,9 @@ export default function Inicio() {
   const sliderRef = useRef<HTMLInputElement>(null);
   const sliderValueRef = useRef<HTMLDivElement>(null);
   const [comment, setComment] = useState(""); 
+
+  const [feedReviews, setFeedReviews] = useState<any[]>([]);
+  const [feedGames, setFeedGames] = useState<{ [key: number]: any }>({});
 
   const [wishlist, setWishlist] = useState<number[]>([]);
 
@@ -54,6 +59,100 @@ export default function Inicio() {
     setter(games);
   };
 
+  //FOLLOWING VIEWS
+  useEffect(() => {
+    const fetchFeed = async () => {
+      const token = localStorage.getItem("token");
+
+      if (!token) return;
+
+      try {
+        const decoded: any = jwtDecode(token);
+
+        const res = await fetch(
+          `http://localhost:3001/api/game-ratings/feed/${decoded.id}`
+        );
+
+        const data = await res.json();
+
+        console.log(data)
+
+        setFeedReviews(data.items.slice(0, 15));
+
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchFeed();
+  }, []);
+
+
+  //INFO JUEGOS DE REVIEWS
+  useEffect(() => {
+    const fetchFeed = async () => {
+      const token = localStorage.getItem("token");
+      if (!token) return;
+
+      try {
+        const decoded: any = jwtDecode(token);
+
+        const res = await fetch(
+          `http://localhost:3001/api/game-ratings/feed/${decoded.id}`
+        );
+
+        const data = await res.json();
+
+        setFeedReviews(data.items);
+
+        const uniqueGameIds = [
+          ...new Set(data.items.map((r: any) => Number(r.game_api_id)))
+        ] as number[];
+
+        const gamesData: Record<number, Game> = {};
+
+        await Promise.all(
+          uniqueGameIds.map(async (id) => {
+            const gameRes = await fetch(
+              `https://api.rawg.io/api/games/${id}?key=${import.meta.env.VITE_RAWG_KEY}`
+            );
+
+            const gameData = await gameRes.json();
+
+            gamesData[id] = {
+              id: gameData.id,
+              name: gameData.name,
+              background_image: gameData.background_image,
+              rating: gameData.rating,
+              parent_platforms: gameData.parent_platforms,
+              ratings_count: gameData.ratings_count,
+            };
+          })
+        );
+
+        setFeedGames(gamesData);
+
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchFeed();
+  }, []);
+
+  useEffect(() => {
+    const today = new Date();
+    const lastMonth = new Date();
+    lastMonth.setMonth(today.getMonth() - 1);
+
+    const start = lastMonth.toISOString().split("T")[0];
+    const end = today.toISOString().split("T")[0];
+
+    fetchGames("-rating_count", setTrendingGames, `&dates=${start},${end}`);
+    const todayy = new Date().toISOString().split("T")[0];
+    fetchGames(``, setMostPlayedGames, `&dates=${todayy},2030-01-01`);
+  }, []);
+
   useEffect(() => {
     fetchGames("-released,-rating", setNewTopGames);
     const today = new Date().toISOString().split("T")[0];
@@ -70,9 +169,9 @@ export default function Inicio() {
         // Petición GET a tu nueva ruta del backend
         const res = await fetch(`http://localhost:3001/api/wishlist/${decoded.id}`);
         if (res.ok) {
-          const ids = await res.json();
-          // Guardamos los IDs: ahora 'wishlist' tiene datos persistentes
-          setWishlist(ids); 
+          const data = await res.json();
+          const wishlistIds = data.items.map((item: any) => item.game_api_id);
+          setWishlist(wishlistIds);
         }
       } catch (err) {
         console.error("Error al sincronizar wishlist:", err);
@@ -236,13 +335,20 @@ export default function Inicio() {
       alert("Hubo un fallo al conectar con el servidor");
     }
   };
+  
 
   return (
     <div className="inicio-container">
       {/* Mitad izquierda: carruseles */}
       <div className="inicio-left">
-        <h2>Top Rated</h2>
+        <h2>Most Played</h2>
         <Carousel games={newTopGames} onRate={openRatingPopup} wishlist={wishlist} onWishlist={toggleWishlist} />
+
+        <h2>Coming Soon</h2>
+        <Carousel games={mostPlayedGames} onRate={openRatingPopup} wishlist={wishlist} onWishlist={toggleWishlist} />
+
+        <h2>Trending Now</h2>
+        <Carousel games={trendingGames} onRate={openRatingPopup} wishlist={wishlist} onWishlist={toggleWishlist} />
 
         <h2>New Releases</h2>
         <Carousel games={newestGames} onRate={openRatingPopup} wishlist={wishlist} onWishlist={toggleWishlist} />
@@ -250,9 +356,83 @@ export default function Inicio() {
 
       {/* Mitad derecha: contenido principal */}
       <div className="inicio-right">
-        <p>Here will be the content of your followed games</p>
+        <h2>Following Activity</h2>
+
+        {feedReviews.length === 0 ? (
+          <div className="empty-feed">
+            <p>No activity yet.</p>
+            <p>Follow users to see their ratings.</p>
+          </div>
+        ) : (
+          feedReviews.map((review: any, index: number) => (
+            <div key={index} className="review-card">
+
+              <div className="review-user">
+                <Link to={`/profile/${review.id}`} key={review.id} className="links">
+                  <img
+                    src={review.avatar || "/avatarNoPerfil.png"}
+                    className="review-avatar"
+                    alt="avatar"
+                  />
+                </Link>
+                <Link to={`/profile/${review.id}`} key={review.id} className="links">
+                  <div className="review-username">
+                    {review.nickName}
+                  </div>
+                </Link>
+              </div>
+
+              <div className="review-body">
+
+                {/* PORTADA DEL JUEGO */}
+                <Link to={`/game/${review.game_api_id}`} key={review.game_api_id} className="links">
+                  <img
+                    className="review-game-image"
+                    src={feedGames[review.game_api_id]?.background_image}
+                    alt={feedGames[review.game_api_id]?.name}
+                  />
+                </Link>
+
+                <div className="review-info">
+
+                  <div className="review-game">
+                      <Link to={`/game/${review.game_api_id}`} key={review.game_api_id} className="links">
+                          <span>{feedGames[review.game_api_id]?.name || "Loading..."}</span>
+                      </Link>
+                  </div>
+
+                  <div
+                    className={`game-rating-number ${
+                      Math.round(review.rating) < 50
+                        ? "rating-red"
+                        : Math.round(review.rating ) < 70
+                        ? "rating-yellow"
+                        : "rating-green"
+                    }`}
+                  >
+                    {review.rating}
+                  </div>
+
+                  {review.comment && (
+                    <div className="review-comment">
+                      "{review.comment}"
+                    </div>
+                  )}
+
+                </div>
+              </div>
+
+              <div className="review-date">
+                {new Date(review.created_at).toLocaleDateString()}
+              </div>
+
+            </div>
+          ))
+        )}
       </div>
 
+
+     {/*MODAL DE RATING*/ }
      {popupOpen && selectedGame && (
       <div
         className="popup-overlay"
@@ -269,7 +449,7 @@ export default function Inicio() {
           >
             ✕
           </button>
-          <h3>Rankear {selectedGame.name}</h3>
+          <h3>Rate {selectedGame.name}</h3>
           <div className="rating-slider">
             <input
               ref={sliderRef}
@@ -291,14 +471,14 @@ export default function Inicio() {
           <div className="comment">
            <textarea
               className="comment-input"
-              placeholder="Comentario (opcional)"
+              placeholder="Comment (optional)"
               rows={3}
               value={comment} 
               onChange={(e) => setComment(e.target.value)} 
             />
           </div>
           <div className="popup-buttons">
-            <button onClick={submitRating}>Enviar</button>
+            <button onClick={submitRating}>Submit</button>
           </div>
         </div>
       </div>
@@ -417,7 +597,4 @@ function Carousel({
 }
 
 
-function setWishlist(arg0: (prev: any) => any) {
-  throw new Error("Function not implemented.");
-}
 

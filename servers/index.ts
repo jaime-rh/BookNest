@@ -6,6 +6,8 @@ import gameRatingsRoutes from "./routes/game-ratings.js";
 import wishlistRoutes from "./routes/wishlist.js";
 import profileRoutes from "./routes/profile.js";
 import favoritesRoutes from "./routes/favorites.js";
+import followersRoutes from "./routes/followers.js";
+import path from "path";
 import cors from "cors";
 
 const app = express();
@@ -25,6 +27,8 @@ app.use("/api/game-ratings", gameRatingsRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/favorites", favoritesRoutes);
+app.use("/api/followers", followersRoutes);
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 // Arrancar servidor
 app.listen(3001, () => {
   console.log("✅ Servidor backend corriendo en http://localhost:3001");

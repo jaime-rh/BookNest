@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { faWindows, faPlaystation, faXbox, faApple } from "@fortawesome/free-brands-svg-icons";
 import { useState, useEffect } from "react";
-import { searchGames } from "../../api/rawg";
+import { searchAll, searchGames } from "../../api/rawg";
 import { jwtDecode } from "jwt-decode";
 
 interface SearchGame {
@@ -20,7 +20,7 @@ export default function Navbar() {
   const [results, setResults] = useState<SearchGame[]>([]);
   const [showResults, setShowResults] = useState(false);
 
-  //buscador
+  //buscador juegos/usuarios
   useEffect(() => {
     if (query.length < 2) {
       setResults([]);
@@ -28,11 +28,10 @@ export default function Navbar() {
     }
 
     const fetchData = async () => {
-      const games = await searchGames(query);
-      setResults(games);
-    };
+      const data = await searchAll(query);
 
-    console.log("Fetching search results for query:", query); // 👈 AÑADE ESTO
+      setResults([...data.users, ...data.games]);
+    };
 
     fetchData();
   }, [query]);
@@ -58,7 +57,7 @@ export default function Navbar() {
 
           <input
             type="text"
-            placeholder="Search among 899.267 games..."
+            placeholder="Search among 899,267 games and users..."
             className="search-input"
             value={query}
             onChange={(e) => {
@@ -71,34 +70,93 @@ export default function Navbar() {
 
           {showResults && results.length > 0 && (
             <ul className="search-results">
-             {results.map((game) => (
-                <Link to={`/game/${game.id}`} className="search-item" key={game.id}>
-                  <img
-                    src={game.cover || "/placeholder.jpg"}
-                    alt={game.name}
-                    className="search-thumb"
-                  />
-                  <div className="search-game-rigth">
-                    <div className="game-platforms-search">
-                      {game.parent_platforms?.map((p: { platform: { slug: string; id: number } }) => {
-                        switch (p.platform.slug) {
-                          case "pc":
-                            return <FontAwesomeIcon key={p.platform.id} icon={faWindows} className="platform-icon" />;
-                          case "playstation":
-                            return <FontAwesomeIcon key={p.platform.id} icon={faPlaystation} className="platform-icon" />;
-                          case "xbox":
-                            return <FontAwesomeIcon key={p.platform.id} icon={faXbox} className="platform-icon" />;
-                          case "ios":
-                            return <FontAwesomeIcon key={p.platform.id} icon={faApple} className="platform-icon" />;
-                          default:
-                            return null;
-                        }
-                      })}
+              {results.map((item: any) => {
+
+                // =========================
+                // USER
+                // =========================
+                if (item.type === "user") {
+                  return (
+                    <Link
+                      to={`/profile/${item.id}`}
+                      className="search-item"
+                      key={`user-${item.id}`}
+                    >
+                      <img
+                        src={item.avatar || "/avatarNoPerfil.png"}
+                        alt={item.name}
+                        className="search-thumb"
+                      />
+
+                      <div className="search-game-rigth">
+                        <span className="search-title">{item.name}</span>
+                      </div>
+                    </Link>
+                  );
+                }
+
+                // =========================
+                // GAME (RAWG)
+                // =========================
+                return (
+                  <Link
+                    to={`/game/${item.id}`}
+                    className="search-item"
+                    key={`game-${item.id}`}
+                  >
+                    <img
+                      src={item.cover || "/placeholder.jpg"}
+                      alt={item.name}
+                      className="search-thumb"
+                    />
+
+                    <div className="search-game-rigth">
+                      <div className="game-platforms-search">
+                        {item.parent_platforms?.map((p: any) => {
+                          switch (p.platform.slug) {
+                            case "pc":
+                              return (
+                                <FontAwesomeIcon
+                                  key={p.platform.id}
+                                  icon={faWindows}
+                                  className="platform-icon"
+                                />
+                              );
+                            case "playstation":
+                              return (
+                                <FontAwesomeIcon
+                                  key={p.platform.id}
+                                  icon={faPlaystation}
+                                  className="platform-icon"
+                                />
+                              );
+                            case "xbox":
+                              return (
+                                <FontAwesomeIcon
+                                  key={p.platform.id}
+                                  icon={faXbox}
+                                  className="platform-icon"
+                                />
+                              );
+                            case "ios":
+                              return (
+                                <FontAwesomeIcon
+                                  key={p.platform.id}
+                                  icon={faApple}
+                                  className="platform-icon"
+                                />
+                              );
+                            default:
+                              return null;
+                          }
+                        })}
+                      </div>
+
+                      <span className="search-title">{item.name}</span>
                     </div>
-                    <span className="search-title">{game.name}</span>
-                  </div>
-                </Link>
-              ))}
+                  </Link>
+                );
+              })}
             </ul>
           )}
         </div>

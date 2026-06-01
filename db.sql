@@ -58,4 +58,27 @@ CREATE TABLE IF NOT EXISTS favorites (
     CONSTRAINT unique_user_favorite UNIQUE (user_id, game_api_id)
 );
 
+CREATE TABLE IF NOT EXISTS followers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    follower_id INT NOT NULL,
+    following_id INT NOT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_follower_user
+        FOREIGN KEY (follower_id) REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_following_user
+        FOREIGN KEY (following_id) REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT unique_follow UNIQUE (follower_id, following_id),
+
+    CONSTRAINT chk_no_self_follow
+        CHECK (follower_id <> following_id)
+);
+
+ALTER TABLE users MODIFY avatar LONGTEXT;
 

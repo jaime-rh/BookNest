@@ -16,7 +16,7 @@ export const fetchGames = async (
     background_image: item.background_image,
     rating: item.rating,
     released: item.released,
-    parent_platforms: item.parent_platforms,
+    parent_platforms: item.platforms,
     ratings_count: item.ratings_count,
   }));
 };
@@ -35,9 +35,19 @@ export const searchGames = async (query: string) => {
     name: item.name,
     cover: item.short_screenshots[0].image,
     rating: item.rating,
-    parent_platforms: item.parent_platforms,
+    parent_platforms: item.platforms,
   }));
 };
+
+const API_URL = "http://localhost:3001/api/profile";
+
+export const searchAll = async (query: string) => {
+  const res = await fetch(`${API_URL}/search?q=${query}`);
+  const data = await res.json();
+  return data;
+};
+
+
 
 
 

@@ -100,23 +100,19 @@ export default function Juego() {
   useEffect(() => {
     const syncWishlist = async () => {
       const token = localStorage.getItem("token");
-
       if (!token) return;
 
-      try {
-        const decoded: any = jwtDecode(token);
+      const decoded: any = jwtDecode(token);
 
-        const res = await fetch(
-          `http://localhost:3001/api/wishlist/${decoded.id}`
-        );
+      const res = await fetch(
+        `http://localhost:3001/api/wishlist/${decoded.id}`
+      );
 
-        if (res.ok) {
-          const ids = await res.json();
-          setWishlist(ids);
-        }
-      } catch (err) {
-        console.error(err);
-      }
+      const data = await res.json();
+
+      const ids = data.items.map((i: any) => i.gameId);
+
+      setWishlist(ids);
     };
 
     syncWishlist();
@@ -125,7 +121,6 @@ export default function Juego() {
   // =========================
   // CARRUSEL
   // =========================
-
   const scrollLeft = () => {
     galeriaRef.current?.scrollBy({
       left: -300,
